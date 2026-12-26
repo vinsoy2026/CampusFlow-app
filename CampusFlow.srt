@@ -1,0 +1,244 @@
+1
+00:00:00,650 --> 00:00:09,375
+Good day. This is CampusFlow, a smart student service queue system. It is the capstone project of Vincent Valendez, from MIT.
+
+2
+00:00:10,810 --> 00:00:16,762
+Students line up at campus offices without knowing how long they will wait, or when their turn will come.
+
+3
+00:00:17,280 --> 00:00:21,333
+CampusFlow answers three questions. How many people are ahead of me?
+
+4
+00:00:21,840 --> 00:00:23,418
+About how long will I wait?
+
+5
+00:00:23,920 --> 00:00:25,712
+And when should I go to the counter?
+
+6
+00:00:27,170 --> 00:00:31,991
+The system has two kinds of users. Students join a queue and follow their ticket.
+
+7
+00:00:32,479 --> 00:00:36,000
+Office staff call the tickets, finish them, and control the queue.
+
+8
+00:00:36,480 --> 00:00:41,109
+Vincent chose this project after seeing heavy lines at campus offices.
+
+9
+00:00:41,600 --> 00:00:48,725
+The objectives are to give every student a fair place in line, to show the wait clearly, and to give staff one simple screen.
+
+10
+00:00:50,170 --> 00:00:55,866
+This version covers four offices: Registrar, Cashier, Clinic, and Document requests.
+
+11
+00:00:56,360 --> 00:01:00,797
+It handles ticket numbers, waiting times, and the daily work of the counter.
+
+12
+00:01:01,280 --> 00:01:05,525
+Student accounts, SMS, and online hosting are not included yet.
+
+13
+00:01:06,970 --> 00:01:12,452
+This is the system architecture. The browser shows the student page and the staff page.
+
+14
+00:01:12,960 --> 00:01:16,501
+PHP, running on Apache, handles every request.
+
+15
+00:01:17,000 --> 00:01:18,898
+QueueService does all the queue work.
+
+16
+00:01:19,400 --> 00:01:23,709
+QueueRules holds the small calculations, such as the estimated wait.
+
+17
+00:01:24,200 --> 00:01:27,336
+MariaDB saves the offices and the tickets.
+
+18
+00:01:28,770 --> 00:01:36,066
+The use case diagram has two actors. A student can join a queue, see the ticket and the wait, get an alert, and leave.
+
+19
+00:01:36,560 --> 00:01:43,578
+Staff can sign in, call the next ticket, finish it or mark it as missed, pause the queue, and see the report for today.
+
+20
+00:01:45,010 --> 00:01:50,535
+There are two main classes. QueueService holds the database connection and changes the queue.
+
+21
+00:01:51,040 --> 00:01:56,288
+QueueRules makes the ticket label, calculates the wait, and decides if a turn is near.
+
+22
+00:01:56,800 --> 00:01:58,976
+Both pages use these two classes.
+
+23
+00:02:00,410 --> 00:02:05,295
+The design uses encapsulation, because the database connection is private.
+
+24
+00:02:05,800 --> 00:02:08,189
+Each class has a single responsibility.
+
+25
+00:02:08,680 --> 00:02:14,333
+QueueService receives its connection through the constructor. This is dependency injection.
+
+26
+00:02:14,840 --> 00:02:17,272
+Both pages go through one service layer.
+
+27
+00:02:17,760 --> 00:02:22,816
+After every form, the page redirects, so a refresh does not send the form twice.
+
+28
+00:02:24,250 --> 00:02:28,666
+The database has three tables. One office has zero or many tickets.
+
+29
+00:02:29,160 --> 00:02:34,834
+The office and the ticket number are unique together, so a number is never repeated in the same office.
+
+30
+00:02:35,320 --> 00:02:38,584
+The staff table stores one password, saved as a hash.
+
+31
+00:02:40,050 --> 00:02:44,487
+Next is the demonstration, using real screens from the running system.
+
+32
+00:02:45,480 --> 00:02:50,685
+The staff page is on the left. Two students are on the right, each in a separate browser.
+
+33
+00:02:51,600 --> 00:02:55,290
+First, staff type a wrong password. The system refuses it.
+
+34
+00:02:56,200 --> 00:03:00,914
+With the correct password, the service counter opens, with a tab for each office.
+
+35
+00:03:01,799 --> 00:03:10,461
+Student A joins the Registrar queue and gets ticket R-001 right away. Nobody is ahead, so this student is next.
+
+36
+00:03:11,359 --> 00:03:17,119
+Student B joins the same queue. One person is ahead, so the estimated wait is four minutes.
+
+37
+00:03:18,000 --> 00:03:23,909
+Staff call the next ticket. The page of Student A changes by itself, and says it is their turn.
+
+38
+00:03:24,799 --> 00:03:30,538
+When the service is finished, Student A sees a thank you message, and Student B moves up to be next.
+
+39
+00:03:31,440 --> 00:03:36,069
+Staff can pause the queue. Student B is told that the place in line is saved.
+
+40
+00:03:36,959 --> 00:03:42,975
+Student A goes back to the office list. The Registrar is paused, so its join button is disabled.
+
+41
+00:03:43,880 --> 00:03:45,266
+Staff resume the queue.
+
+42
+00:03:46,880 --> 00:03:48,245
+They call Student B.
+
+43
+00:03:49,880 --> 00:03:55,981
+This student does not come, so staff mark the ticket as missed. Student B is told to get a new ticket.
+
+44
+00:03:56,880 --> 00:03:59,141
+Student A now joins the Cashier queue.
+
+45
+00:04:00,040 --> 00:04:03,773
+After a confirmation, a waiting student can also leave the queue.
+
+46
+00:04:04,679 --> 00:04:13,277
+For the report, staff see the completed tickets, the average wait, and the busiest check-in hour. The missed ticket is not counted as completed.
+
+47
+00:04:14,160 --> 00:04:21,136
+For error handling, if the database stops, the student page says that updates are interrupted, and keeps retrying.
+
+48
+00:04:22,490 --> 00:04:30,255
+Every ticket is saved in the database. These are the records from this demonstration: one done, one missed, and one cancelled.
+
+49
+00:04:31,690 --> 00:04:38,111
+CampusFlow is written in PHP, with HTML, CSS, and JavaScript for the pages.
+
+50
+00:04:38,600 --> 00:04:41,394
+It has no framework and no added libraries.
+
+51
+00:04:41,880 --> 00:04:45,293
+The database is MariaDB, reached through PDO.
+
+52
+00:04:45,800 --> 00:04:49,554
+The browser provides live updates and optional desktop alerts.
+
+53
+00:04:51,010 --> 00:04:59,052
+There were three key decisions. First, the database locks the office while it gives a number, so two students cannot get the same ticket.
+
+54
+00:04:59,560 --> 00:05:04,765
+Second, the server checks every form, and the password is never saved as plain text.
+
+55
+00:05:05,280 --> 00:05:08,821
+Third, the pages update by themselves every three seconds.
+
+56
+00:05:10,290 --> 00:05:13,148
+The project is on GitHub, with a README file.
+
+57
+00:05:14,610 --> 00:05:19,538
+The README starts with an overview, then lists the features and the technologies used.
+
+58
+00:05:20,970 --> 00:05:27,946
+Next are the installation steps for Windows, and the connection settings. It also explains the limits of this version.
+
+59
+00:05:29,410 --> 00:05:37,815
+In conclusion, CampusFlow lets a student join a queue, see the wait, and know when to go. Staff can run the counter from one screen.
+
+60
+00:05:38,320 --> 00:05:45,530
+Future improvements are student accounts, SMS alerts, more counters for each office, and secure online hosting.
+
+61
+00:05:46,040 --> 00:05:47,448
+Thank you for watching.
+
