@@ -1,0 +1,75 @@
+:root{--ink:#102a43;--light:#52677d;--blue:#125bc6;--edge:#dce5ef;--teal:#087565}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f4f8fc}
+header{background:white;border-bottom:1px solid var(--edge)}
+nav,main,footer{max-width:900px;margin:auto;padding:0 24px}
+nav,.row,.brand,.tabs,li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:74px}
+a{text-decoration:none;color:inherit}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px}
+.tabs{gap:4px;justify-content:flex-start;flex-wrap:wrap}
+.tabs a{padding:8px 15px;border-radius:9px;font-size:15px;font-weight:600;color:var(--light)}
+.tabs .active,.tabs a:hover,.symbol{color:var(--blue);background:#e4efff}
+main{padding-top:37px}
+.school,small{font-size:12px;letter-spacing:1.35px;color:var(--teal);font-weight:bold;text-transform:uppercase}
+.school{font-size:24px;line-height:1.3;text-align:center;margin-bottom:18px}
+#live>h1,#live>p{text-align:center}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,39px);letter-spacing:-1.2px;line-height:1.18;margin:10px 0}
+h2{font-size:23px;letter-spacing:-.6px;line-height:1.25;margin:15px 0 5px}
+p,li span{color:var(--light)}
+.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:22px 0 27px}
+article,.stats{background:white;border:1px solid var(--edge);border-radius:18px;padding:23px;box-shadow:0 5px 16px #16396006}
+article{min-width:0}
+.symbol,.pill,.message,.warning,#connection:not(:empty){background:#dff6f0;color:#086556;border-radius:9px;padding:6px 12px;font-size:14px;font-weight:600}
+.symbol{font-size:18px;background:#e8f1ff;color:var(--blue)}
+.pill{font-size:13px;border-radius:20px}
+.pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
+button,input{width:100%;border:none;border-radius:10px;font:inherit;font-weight:600;padding:12px}
+button{color:white;background:var(--blue);cursor:pointer;margin-top:18px;transition:background .15s}
+button:hover{background:#0747a7}
+button.light{background:#e6efff;color:#124fa8}
+button.link{background:none;color:#405e7b;font-size:15px;margin-top:8px}
+button.link:hover{text-decoration:underline}
+button:disabled{cursor:default;background:#e7eef5;color:#50677a}
+.narrow{max-width:465px;margin:0 auto;text-align:center}
+.narrow article{margin:21px 0 13px}
+.ticket{overflow:hidden}
+.hero{margin:-23px -23px 0;padding:27px;background:linear-gradient(112deg,#102a43,#174582);color:white;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;height:30px;width:30px;background:#f4f8fc;left:-15px;bottom:-15px}
+.hero:after{right:-15px;left:auto}
+.hero small{color:#9cebd6}
+strong{font-size:65px;letter-spacing:-2px;display:block;line-height:1.35;font-variant-numeric:tabular-nums}
+.number{color:var(--blue);margin:15px 0}
+.metrics,.stats{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.metrics{padding:22px 0;color:var(--light);font-size:14px}
+.metrics b,.stats b{font-size:25px;color:var(--ink);display:block}
+.metrics div+div,.stats div+div{border-left:1px solid var(--edge)}
+.message,.warning,#connection:not(:empty){font-size:16px;padding:14px}
+.hero+.message,.warning,#connection:not(:empty){margin-top:18px}
+.paused,.warning,#connection:not(:empty){color:#885007;background:#fff1cb}
+.note,footer{font-size:14px;color:#5b7186;text-align:center}
+footer{padding:36px 18px 24px;font-size:13px}
+label{display:block;text-align:left;font-weight:600}
+label+label{margin-top:14px}
+input{border:1px solid #9eb4cc;margin-top:6px}
+ol{margin:14px 0 0;padding:0;max-height:215px;overflow:auto}
+li{border-top:1px solid var(--edge);padding:11px 0}
+.stats{grid-template-columns:repeat(3,1fr);margin:13px 0}
+.offices{margin-top:12px}
+.row h2{margin:0}
+@media(max-width:630px){
+nav,main{padding-left:16px;padding-right:16px}
+main{padding-top:24px}
+.brand{font-size:19px;gap:6px}
+.brand svg{width:28px}
+.tabs a{padding:8px 9px;font-size:14px}
+nav{min-height:63px;flex-wrap:wrap;gap:0}
+.grid{grid-template-columns:1fr;gap:13px}
+.stats{padding:15px 5px;gap:2px}
+.stats small{display:block;letter-spacing:0;font-size:11px}
+.stats b{font-size:18px}
+.school{font-size:16px;margin-bottom:13px}
+h2{font-size:21px}
+strong{font-size:55px}
+}
